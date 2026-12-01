@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daybook: a private work dashboard for any job</title>
-<meta name="description" content="Log your work in your own words, track your own KPIs and see every day on a calendar. Free, open source, and everything stays on your computer.">
+<title>Daybook: count the work your job is judged on</title>
+<meta name="description" content="A free, private work dashboard for any job. Your own fields, your own KPIs, a calendar of every day. Everything stays on your computer.">
 <link rel="icon" href="media/logo.png">
 <link rel="stylesheet" href="site.css">
 </head>
@@ -12,7 +12,9 @@
 <header class="top">
   <a class="brand" href="./"><img src="media/logo.png" alt="" width="28" height="28"><span>Daybook</span></a>
   <nav aria-label="Site">
-    <a href="#features">Features</a>
+    <a href="#roles" class="nav-extra">Who it's for</a>
+    <a href="#compare" class="nav-extra">Why Daybook</a>
+    <a href="#faq" class="nav-extra">Questions</a>
     <a href="app/">Try it in your browser</a>
     <a href="https://github.com/damanjz/daybook">GitHub</a>
   </nav>
@@ -21,8 +23,8 @@
 <main>
   <section class="hero" aria-labelledby="h1">
     <div class="hero-text">
-      <h1 id="h1">A private work dashboard for any job.</h1>
-      <p class="lede">Log work in your own words, track the numbers your job is judged on, and keep it all on your computer.</p>
+      <h1 id="h1">Count the work your job is judged on.</h1>
+      <p class="lede">Daybook is a private work dashboard for any job: your own fields, your own KPIs, all on your computer.</p>
       <div class="ctas">
         <a class="btn primary" href="https://github.com/damanjz/daybook/releases/download/v{{VERSION}}/Daybook-{{VERSION}}-setup.exe">Download for Windows</a>
         <a class="btn" href="https://github.com/damanjz/daybook/releases/download/v{{VERSION}}/Daybook-{{VERSION}}-mac.dmg">Download for Mac</a>
@@ -30,41 +32,145 @@
       <p class="try">Or <a href="app/">try it in your browser</a>, nothing to install. Free and open source.</p>
     </div>
     <figure class="film">
-      <video controls playsinline preload="metadata" poster="media/poster.jpg" aria-label="One-minute overview of Daybook, with music and captions">
+      <div class="shot"><video controls playsinline preload="metadata" poster="media/poster.jpg" aria-label="One-minute overview of Daybook, with music and captions">
         <source src="media/daybook-promo.mp4" type="video/mp4">
-      </video>
+      </video></div>
       <figcaption>One minute: set it up, make it yours, log work, watch it count.</figcaption>
     </figure>
+  </section>
+
+  <section id="roles" class="band roles" aria-labelledby="h-roles">
+    <div class="band-in">
+      <div class="band-head">
+        <h2 id="h-roles">Built for your job. Not a generic one.</h2>
+        <p>Pick your role. Daybook starts with the work you actually do and the numbers you are actually measured on. Rename anything after.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Roles">
+        <button type="button" role="tab" id="t-designer" aria-controls="p-designer" aria-selected="true">Designer</button>
+        <button type="button" role="tab" id="t-developer" aria-controls="p-developer" aria-selected="false" tabindex="-1">Developer</button>
+        <button type="button" role="tab" id="t-support" aria-controls="p-support" aria-selected="false" tabindex="-1">Support</button>
+        <button type="button" role="tab" id="t-sales" aria-controls="p-sales" aria-selected="false" tabindex="-1">Sales</button>
+        <button type="button" role="tab" id="t-finance" aria-controls="p-finance" aria-selected="false" tabindex="-1">Finance</button>
+        <button type="button" role="tab" id="t-any" aria-controls="p-any" aria-selected="false" tabindex="-1">Any job</button>
+      </div>
+      <div class="role" role="tabpanel" id="p-designer" aria-labelledby="t-designer">
+        <div><h3>You log</h3><ul class="chips"><li>Production</li><li>Rush requests</li><li>Non-productive time</li><li>Manager 1:1s</li><li>Accomplishments</li></ul><p class="detail">With the project, show, region, deliverable, batches and assets on each entry.</p></div>
+        <div><h3>You count</h3><ul class="counts"><li>Production entries</li><li>Assets delivered</li><li>Rush requests</li><li>Non-productive time</li><li>Accomplishments</li></ul></div>
+      </div>
+      <div class="role" role="tabpanel" id="p-developer" aria-labelledby="t-developer" hidden>
+        <div><h3>You log</h3><ul class="chips"><li>Feature work</li><li>Bug fixes</li><li>Code reviews</li><li>Blocked time</li><li>Wins</li></ul><p class="detail">With the ticket, repo, severity, story points and pull request on each entry.</p></div>
+        <div><h3>You count</h3><ul class="counts"><li>Points shipped <span>at least 8 a week</span></li><li>Bugs fixed</li><li>Reviews</li><li>Blocked time <span>at most 2 hours a week</span></li><li>Wins</li></ul></div>
+      </div>
+      <div class="role" role="tabpanel" id="p-support" aria-labelledby="t-support" hidden>
+        <div><h3>You log</h3><ul class="chips"><li>Ticket shifts</li><li>Escalations</li><li>Training</li><li>Blocked time</li><li>Wins</li></ul><p class="detail">With the queue, channel, tickets closed, CSAT and handle time on each entry.</p></div>
+        <div><h3>You count</h3><ul class="counts"><li>Tickets closed <span>at least 60 a week</span></li><li>Average CSAT</li><li>Average handle time</li><li>Escalations</li><li>Blocked time <span>at most 2 hours a week</span></li></ul></div>
+      </div>
+      <div class="role" role="tabpanel" id="p-sales" aria-labelledby="t-sales" hidden>
+        <div><h3>You log</h3><ul class="chips"><li>Call blocks</li><li>Client meetings</li><li>Proposals sent</li><li>Deals won</li><li>Blocked time</li></ul><p class="detail">With the account, segment, stage, deal value and calls on each entry.</p></div>
+        <div><h3>You count</h3><ul class="counts"><li>Calls made <span>at least 80 a week</span></li><li>Client meetings</li><li>Pipeline added</li><li>Revenue won</li><li>Blocked time <span>at most 2 hours a week</span></li></ul></div>
+      </div>
+      <div class="role" role="tabpanel" id="p-finance" aria-labelledby="t-finance" hidden>
+        <div><h3>You log</h3><ul class="chips"><li>Invoice batches</li><li>Reconciliations</li><li>Close tasks</li><li>Reports</li><li>Audit requests</li></ul><p class="detail">With the entity, invoices, amount, accounts, variance and due date on each entry.</p></div>
+        <div><h3>You count</h3><ul class="counts"><li>Invoices processed <span>at least 150 a week</span></li><li>Value processed</li><li>Accounts reconciled</li><li>Unexplained variance <span>at most 500 a month</span></li><li>Missed deadlines</li></ul></div>
+      </div>
+      <div class="role" role="tabpanel" id="p-any" aria-labelledby="t-any" hidden>
+        <div><h3>You log</h3><ul class="chips"><li>Tasks</li><li>Meetings</li><li>Blocked time</li><li>Manager 1:1s</li><li>Wins</li></ul><p class="detail">Or start blank and build every type, field and KPI yourself.</p></div>
+        <div><h3>You count</h3><ul class="counts"><li>Tasks done</li><li>Time on tasks</li><li>Meetings</li><li>Blocked time <span>at most 2 hours a week</span></li><li>Wins</li></ul></div>
+      </div>
+    </div>
   </section>
 
   <section id="features" class="features" aria-labelledby="h-features">
     <h2 id="h-features" class="sr">Features</h2>
     <article class="feature">
-      <img src="screens/overview.png" alt="The overview: KPI cards with targets, a daily chart, breakdowns and recent entries" width="1600" height="1000" loading="lazy">
-      <div><h3>Your own KPIs</h3><p>Count entries or add up any number you record, with conditions and weekly targets that scale to any date range.</p></div>
+      <div class="shot"><img src="screens/overview.png" alt="The overview: KPI cards with targets, a daily chart, breakdowns and recent entries" width="1600" height="1000" loading="lazy"></div>
+      <div><h3>Your numbers, live</h3><p>Count entries or add up anything you record, with conditions and targets that scale to any date range. Log a task and the card moves.</p></div>
     </article>
     <article class="feature">
-      <img src="screens/setup.png" alt="Setup, step 1: seven starting templates" width="1600" height="1000" loading="lazy">
-      <div><h3>Set up for your job</h3><p>Five steps from a starting template: Designer, Developer, Support, Sales, Finance, General or Blank. Rename anything later.</p></div>
+      <div class="shot"><img src="screens/setup.png" alt="Setup, step 1: seven starting templates" width="1600" height="1000" loading="lazy"></div>
+      <div><h3>Ready in a minute</h3><p>Five setup steps from one of seven templates. Your work types, your fields, your statuses, your KPIs. Change any of it later.</p></div>
     </article>
     <article class="feature">
-      <img src="screens/calendar.png" alt="The calendar with a day open" width="1600" height="1000" loading="lazy">
-      <div><h3>Every day on a calendar</h3><p>See what you did on any date, fix it, or add to it. Arrow keys and Enter work too.</p></div>
+      <div class="shot"><img src="screens/calendar.png" alt="The calendar with a day open" width="1600" height="1000" loading="lazy"></div>
+      <div><h3>Every day, one click away</h3><p>Review time? Every task, rush and win sits on a calendar. Click a day to see it, fix it or add to it.</p></div>
     </article>
     <article class="feature">
-      <img src="screens/meeting-notes.png" alt="Rough meeting notes sorted into decisions, actions and questions" width="1600" height="1114" loading="lazy">
-      <div><h3>Meeting notes, sorted</h3><p>Paste rough notes. Daybook sorts them into decisions, actions and questions, offline, and flags what needs an owner.</p></div>
+      <div class="shot"><img src="screens/meeting-notes.png" alt="Rough meeting notes sorted into decisions, actions and questions" width="1600" height="1114" loading="lazy"></div>
+      <div><h3>Meeting notes that become actions</h3><p>Paste rough notes. Daybook sorts them into decisions, actions and questions, offline, and flags every action with no owner.</p></div>
     </article>
   </section>
 
+  <section class="everything" aria-labelledby="h-all">
+    <h2 id="h-all">Everything, in 8.6 MB.</h2>
+    <ul class="all">
+      <li><b>Your own fields.</b> Eleven kinds, from yes/no to durations and links.</li>
+      <li><b>KPIs your way.</b> Count, sum, average, lowest or highest, with conditions.</li>
+      <li><b>Targets that scale.</b> Set one a week; it works for a day, a month or any range.</li>
+      <li><b>Your words.</b> Rename Date, Title, Status and every heading to what your team says.</li>
+      <li><b>Work log.</b> Search, filter and export to CSV for Excel or Sheets.</li>
+      <li><b>Press N.</b> Log work from any screen in seconds.</li>
+      <li><b>Screenshot reader.</b> Pulls figures from productivity screenshots, offline. You confirm every number.</li>
+      <li><b>Meeting notes.</b> Rough lines become decisions, actions and questions.</li>
+      <li><b>Optional AI rewrite.</b> Your own Ollama or API key, and it asks before anything is sent.</li>
+      <li><b>Daily backups.</b> The desktop app saves one by itself every day and keeps 14.</li>
+      <li><b>Share your setup.</b> Give a colleague your fields and KPIs, never your entries.</li>
+      <li><b>Clean exit.</b> Uninstall from Settings and choose whether your data goes too.</li>
+    </ul>
+  </section>
+
+  <section id="compare" class="band compare" aria-labelledby="h-compare">
+    <div class="band-in">
+      <div class="band-head">
+        <h2 id="h-compare">Why not just a spreadsheet?</h2>
+        <p>You could build all of this yourself. Daybook is it, already built, and it never leaves your computer.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col"><span class="sr">Question</span></th><th scope="col" class="us">Daybook</th><th scope="col">A spreadsheet</th><th scope="col">An online work tracker</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Set up for your job</th><td data-label="Daybook" class="us">5 steps, 7 templates</td><td data-label="A spreadsheet">Build it yourself</td><td data-label="An online work tracker">Their categories</td></tr>
+            <tr><th scope="row">KPIs with targets</th><td data-label="Daybook" class="us">Built in, live</td><td data-label="A spreadsheet">Formulas you maintain</td><td data-label="An online work tracker">Mostly hours, not output</td></tr>
+            <tr><th scope="row">A calendar of your days</th><td data-label="Daybook" class="us">Yes</td><td data-label="A spreadsheet">No</td><td data-label="An online work tracker">Usually</td></tr>
+            <tr><th scope="row">Your data stays on your computer</th><td data-label="Daybook" class="us">Yes</td><td data-label="A spreadsheet">Yes</td><td data-label="An online work tracker">No, it is on their servers</td></tr>
+            <tr><th scope="row">Works offline</th><td data-label="Daybook" class="us">Yes</td><td data-label="A spreadsheet">Yes</td><td data-label="An online work tracker">Rarely</td></tr>
+            <tr><th scope="row">Account needed</th><td data-label="Daybook" class="us">No</td><td data-label="A spreadsheet">No</td><td data-label="An online work tracker">Yes</td></tr>
+            <tr><th scope="row">Cost</th><td data-label="Daybook" class="us">Free</td><td data-label="A spreadsheet">Free or an Office licence</td><td data-label="An online work tracker">A monthly fee per person</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <section class="private" aria-labelledby="h-private">
-    <h2 id="h-private">Private by design</h2>
+    <h2 id="h-private">Private by design. Proven at scale.</h2>
     <dl class="facts">
       <div><dt>No account</dt><dd>No sign-up and no server. Your entries never leave your computer.</dd></div>
       <div><dt>Offline</dt><dd>Works without internet, including reading productivity screenshots.</dd></div>
       <div><dt>8.6 MB</dt><dd>A small Windows and Mac app, or one HTML file in your browser.</dd></div>
-      <div><dt>25,000 entries</dt><dd>Tested at that size; the slowest screen drew in 42 ms.</dd></div>
+      <div><dt>25,000 entries</dt><dd>Tested at that size. The slowest screen drew in 42 ms.</dd></div>
     </dl>
+  </section>
+
+  <section id="faq" class="faq" aria-labelledby="h-faq">
+    <h2 id="h-faq">Questions</h2>
+    <div class="qs">
+      <details><summary>Is it really free?</summary><p>Yes. No paid plan, no trial, no account. It is open source under the MIT licence.</p></details>
+      <details><summary>Where is my data?</summary><p>Only on your computer: the browser's own storage for the web version, the app's own folder for the desktop app. Nothing is sent anywhere unless you turn on the optional AI rewrite, and then it asks before each request.</p></details>
+      <details><summary>Will my company's IT allow it?</summary><p>The desktop app installs for your user only, with no admin rights. Where new apps are blocked, the browser version still works: plain web files, no server. Check your employer's policy before sending work notes to any outside AI service.</p></details>
+      <details><summary>Does it need the internet?</summary><p>No. Everything, including the screenshot reader, works offline.</p></details>
+      <details><summary>Can I move to another computer?</summary><p>Yes. Download one backup file in Settings and restore it on the other computer. The desktop app also keeps a daily backup in your Downloads folder.</p></details>
+      <details><summary>Does it work on a Mac?</summary><p>Yes, on Apple Silicon and Intel Macs with macOS 10.15 or later. The app is not signed by Apple, so the first time you open it, allow it in System Settings, Privacy &amp; Security.</p></details>
+      <details><summary>What if I stop using it?</summary><p>Export everything to CSV or a backup file at any time. Uninstall from Settings and choose whether your data goes with it.</p></details>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="h-final">
+    <h2 id="h-final">Start counting today.</h2>
+    <div class="ctas">
+      <a class="btn primary" href="https://github.com/damanjz/daybook/releases/download/v{{VERSION}}/Daybook-{{VERSION}}-setup.exe">Download for Windows</a>
+      <a class="btn" href="https://github.com/damanjz/daybook/releases/download/v{{VERSION}}/Daybook-{{VERSION}}-mac.dmg">Download for Mac</a>
+    </div>
+    <p class="try">Or <a href="app/">try it in your browser</a>, nothing to install.</p>
   </section>
 </main>
 
@@ -73,5 +179,26 @@
   <a href="https://github.com/damanjz/daybook">Source on GitHub</a>
   <a href="https://github.com/damanjz/daybook/releases/latest">All downloads</a>
 </footer>
+<script>
+// role tabs: click or arrow keys; exactly one role shows at a time
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role=tab]'));
+  function pick(t, focus) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { pick(t); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+})();
+</script>
 </body>
 </html>

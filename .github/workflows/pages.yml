@@ -1,12 +1,11 @@
 # Publishes the website (site/ + the browser version of the app) to GitHub Pages.
-# Runs on every push to main and when a release is published. The promo video comes from the latest release.
+# Runs on every push to main (Pages only accepts deploys from main, not from release tags).
+# The version comes from desktop/tauri.conf.json; the promo video from the latest release.
 name: Website
 
 on:
   push:
     branches: [main]
-  release:
-    types: [published]
   workflow_dispatch:
 
 permissions:
