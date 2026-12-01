@@ -1,6 +1,6 @@
 # Builds the Daybook desktop app into desktop\out:
 #   Daybook.exe                    portable, runs from anywhere
-#   Daybook-2.1.0-setup.exe        installer: per user, no admin, Start menu + desktop shortcuts, uninstaller
+#   Daybook-2.1.1-setup.exe        installer: per user, no admin, Start menu + desktop shortcuts, uninstaller
 # Needs Rust (https://rustup.rs) and the Tauri CLI (cargo install tauri-cli --version "^2" --locked).
 # Windows 10/11 already include the WebView2 runtime; the installer fetches it if a PC lacks it.
 # Usage (from the Daybook folder):  powershell -ExecutionPolicy Bypass -File desktop\build.ps1
