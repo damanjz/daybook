@@ -5,6 +5,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $setup = Get-ChildItem (Join-Path $root 'desktop\out') -Filter 'Daybook-*-setup.exe' | Select-Object -Last 1
 $dir = Join-Path $env:LOCALAPPDATA 'Daybook'
+$version = (Get-Content (Join-Path $root 'desktop\tauri.conf.json') -Raw | ConvertFrom-Json).version
 $results = @()
 function Check($name, $ok, $detail = '') { $script:results += [bool]$ok; Write-Host ("{0}  {1}{2}" -f ($(if ($ok) { 'PASS' } else { 'FAIL' })), $name, $(if ($detail) { "  ($detail)" } else { '' })) }
 function Find-Uninstall { Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall' | ForEach-Object { Get-ItemProperty $_.PSPath } | Where-Object { $_.DisplayName -eq 'Daybook' } }
@@ -23,7 +24,7 @@ $sc = Find-Shortcuts
 Check 'Start menu shortcut' ($sc | Where-Object { $_.FullName -like '*Start Menu*' }) (($sc | ForEach-Object { $_.FullName }) -join '; ')
 Check 'Desktop shortcut' ($sc | Where-Object { $_.DirectoryName -eq [Environment]::GetFolderPath('Desktop') })
 $reg = Find-Uninstall
-Check 'Listed in Windows Settings > Apps' ($reg -and $reg.DisplayVersion -eq '2.0.0' -and $reg.Publisher -eq 'Daybook') ("{0} {1}, {2}" -f $reg.DisplayName, $reg.DisplayVersion, $reg.Publisher)
+Check 'Listed in Windows Settings > Apps' ($reg -and $reg.DisplayVersion -eq $version -and $reg.Publisher -eq 'Daybook') ("{0} {1}, {2}" -f $reg.DisplayName, $reg.DisplayVersion, $reg.Publisher)
 Check 'Apps list shows the Daybook icon' ($reg.DisplayIcon -like '*Daybook.exe*') $reg.DisplayIcon
 
 # the installed app, through the same tests as the build

@@ -62,9 +62,121 @@ fn save_download(app: tauri::AppHandle, request: tauri::ipc::Request<'_>) -> Res
     Ok(path.display().to_string())
 }
 
+/// The installed app's own location, if it can remove itself: the install folder that holds
+/// the Windows uninstaller, or the macOS .app bundle (not when run from the mounted disk image).
+fn installed_at() -> Option<PathBuf> {
+    let exe = std::env::current_exe().ok()?;
+    if cfg!(windows) {
+        let dir = exe.parent()?.to_path_buf();
+        return dir.join("uninstall.exe").is_file().then_some(dir);
+    }
+    if cfg!(target_os = "macos") {
+        let app = exe.ancestors().find(|a| a.extension().map_or(false, |e| e == "app"))?.to_path_buf();
+        return (!app.starts_with("/Volumes")).then_some(app);
+    }
+    None
+}
+
+/// What Settings may offer: "installed" (an Uninstall button), "portable" or "other".
+#[tauri::command]
+fn uninstall_info() -> &'static str {
+    if installed_at().is_some() {
+        "installed"
+    } else if cfg!(windows) || cfg!(target_os = "macos") {
+        "portable"
+    } else {
+        "other"
+    }
+}
+
+/// Removes the app once this process has exited: the Windows uninstaller, run silently, or the
+/// macOS bundle moved to the Trash. With delete_data, the web view's profile folders go too.
+#[tauri::command]
+fn uninstall(app: tauri::AppHandle, delete_data: bool) -> Result<(), String> {
+    let place = installed_at().ok_or("This copy of Daybook is not installed, so there is nothing to uninstall.")?;
+    let pid = std::process::id();
+    let mut data: Vec<PathBuf> = Vec::new();
+    if delete_data {
+        data.extend(app.path().app_local_data_dir().ok());
+        data.extend(app.path().app_data_dir().ok());
+        data.extend(app.path().app_cache_dir().ok());
+        #[cfg(target_os = "macos")]
+        if let Ok(home) = app.path().home_dir() {
+            let id = &app.config().identifier;
+            data.push(home.join("Library/WebKit").join(id));
+            data.push(home.join("Library/Caches").join(id));
+            data.push(home.join("Library/Saved Application State").join(format!("{id}.savedState")));
+        }
+    }
+    spawn_remover(pid, &place, &data)?;
+    let handle = app.clone();
+    std::thread::spawn(move || {
+        std::thread::sleep(std::time::Duration::from_millis(400));
+        handle.exit(0);
+    });
+    Ok(())
+}
+
+#[cfg(windows)]
+fn spawn_remover(pid: u32, dir: &Path, data: &[PathBuf]) -> Result<(), String> {
+    use std::os::windows::process::CommandExt;
+    let q = |p: &Path| format!("'{}'", p.display().to_string().replace('\'', "''"));
+    let mut script = format!(
+        "Wait-Process -Id {pid} -ErrorAction SilentlyContinue; Start-Process -FilePath {} -ArgumentList '/S' -Wait;",
+        q(&dir.join("uninstall.exe"))
+    );
+    for d in data {
+        // web view helpers can hold files for a moment after exit: retry until one removal succeeds, then stop
+        script += &format!(" if (Test-Path -LiteralPath {0}) {{ for ($i = 0; $i -lt 20; $i++) {{ try {{ Remove-Item -LiteralPath {0} -Recurse -Force -ErrorAction Stop; break }} catch {{ Start-Sleep -Milliseconds 500 }} }} }};", q(d));
+    }
+    let utf16: Vec<u8> = script.encode_utf16().flat_map(|u| u.to_le_bytes()).collect();
+    std::process::Command::new("powershell.exe")
+        .args(["-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-EncodedCommand", &base64(&utf16)])
+        .creation_flags(0x0800_0000) // CREATE_NO_WINDOW
+        .spawn()
+        .map(|_| ())
+        .map_err(|e| format!("Could not start the uninstaller: {e}"))
+}
+
+#[cfg(target_os = "macos")]
+fn spawn_remover(pid: u32, bundle: &Path, data: &[PathBuf]) -> Result<(), String> {
+    // $1 = pid, $2 = the .app bundle, $3... = data folders. Moves the bundle to the Trash, keeping any same-named item there.
+    let script = r#"pid=$1; app=$2; shift 2
+while kill -0 "$pid" 2>/dev/null; do sleep 0.2; done
+dest="$HOME/.Trash/$(basename "$app")"
+[ -e "$dest" ] && dest="$HOME/.Trash/$(basename "$app" .app) $(date +%H.%M.%S).app"
+mv "$app" "$dest" || osascript -e 'on run a' -e 'tell application "Finder" to delete (POSIX file (item 1 of a) as alias)' -e 'end run' "$app"
+for d in "$@"; do rm -rf "$d"; done"#;
+    std::process::Command::new("/bin/sh")
+        .arg("-c").arg(script).arg("daybook-uninstall")
+        .arg(pid.to_string()).arg(bundle)
+        .args(data)
+        .spawn()
+        .map(|_| ())
+        .map_err(|e| format!("Could not remove the app: {e}"))
+}
+
+#[cfg(not(any(windows, target_os = "macos")))]
+fn spawn_remover(_pid: u32, _place: &Path, _data: &[PathBuf]) -> Result<(), String> {
+    Err("Uninstall from inside the app is available on Windows and macOS.".into())
+}
+
+#[cfg(windows)]
+fn base64(bytes: &[u8]) -> String {
+    const T: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = String::with_capacity(bytes.len().div_ceil(3) * 4);
+    for c in bytes.chunks(3) {
+        let n = (c[0] as u32) << 16 | (*c.get(1).unwrap_or(&0) as u32) << 8 | *c.get(2).unwrap_or(&0) as u32;
+        for i in 0..4 {
+            out.push(if i <= c.len() { T[(n >> (18 - 6 * i) & 63) as usize] as char } else { '=' });
+        }
+    }
+    out
+}
+
 fn main() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![save_download])
+        .invoke_handler(tauri::generate_handler![save_download, uninstall_info, uninstall])
         .setup(|app| {
             tauri::WebviewWindowBuilder::new(app, "main", tauri::WebviewUrl::App("index.html".into()))
                 .title("Daybook")

@@ -155,7 +155,9 @@
         <div><b>Sample data</b><p class="muted small">${D.hasSample() ? 'Sample entries are loaded.' : 'No sample data.'}</p>
           ${D.hasSample() ? '<button type="button" class="btn ghost" id="rmS">Remove sample data</button>' : '<button type="button" class="btn ghost" id="addS">Load sample data</button>'}</div>
         <div><b>Reset</b><p class="muted small">Deletes all entries, notes, snapshots and your setup. Setup starts again.</p><button type="button" class="btn ghost danger-text" id="reset">Delete everything</button></div>
+        <div id="unRow" hidden></div>
       </div></section></div>`;
+    uninstallRow(D.$('#unRow', el));
     D.$('#bk', el).onclick = async () => { D.download(`daybook-backup-${D.today()}.json`, await D.exportBackup(), 'application/json'); D.toast('Backup downloaded'); };
     D.$('#rs', el).onchange = async e => {
       const f = e.target.files[0]; if (!f) return;
@@ -167,6 +169,53 @@
     const addS = D.$('#addS', el); if (addS) addS.onclick = async () => { await D.seedSample(); D.toast('Sample data loaded'); };
     D.$('#reset', el).onclick = async () => {
       if (await D.confirm('Delete everything?', 'All entries, notes, snapshots and your setup will be removed from this browser. Download a backup first if you may need them.', { ok: 'Delete everything' })) { D.editors.reset(); await D.resetAll(); D.toast('All data deleted'); }
+    };
+  }
+
+  // Desktop app only: the installed app can remove itself (Windows uninstaller, or macOS Trash).
+  async function uninstallRow(row) {
+    const native = window.__TAURI_INTERNALS__;
+    if (!native || !native.invoke) return;
+    let kind; try { kind = await native.invoke('uninstall_info'); } catch (e) { return; }
+    const mac = /Mac/.test(navigator.platform);
+    if (kind === 'portable') {
+      row.innerHTML = `<b>Uninstall</b><p class="muted small">${mac ? 'This copy runs from the disk image. Drag Daybook to Applications to install it, or just eject the disk image.' : 'This is the portable app, so there is nothing to uninstall. Delete Daybook.exe to remove it.'}</p>`;
+      row.hidden = false;
+      return;
+    }
+    if (kind !== 'installed') return;
+    row.innerHTML = `<b>Uninstall</b><p class="muted small">${mac ? 'Moves Daybook to the Trash and closes it.' : 'Removes Daybook from this computer and closes it.'}</p><button type="button" class="btn ghost danger-text" id="unBtn">Uninstall Daybook…</button>`;
+    row.hidden = false;
+    D.$('#unBtn', row).onclick = () => confirmUninstall(native, mac);
+  }
+
+  function confirmUninstall(native, mac) {
+    const m = D.openModal(`
+      <form method="dialog" class="modal-body confirm">
+        <h2 id="modalTitle">Uninstall Daybook?</h2>
+        <p>${mac ? 'Daybook closes and moves to the Trash.' : 'Daybook closes and is removed from this computer, with its shortcuts and its Apps list entry.'}</p>
+        <p class="muted small">Your data stays unless you tick the box. Reinstall later and it is all still there.</p>
+        <label class="fld check"><input type="checkbox" id="unData"><span>Also delete my data: entries, notes, snapshots and setup. This cannot be undone.</span></label>
+        <div class="actions">
+          <button type="button" class="btn ghost" id="unBk">Download backup</button>
+          <span class="spacer"></span>
+          <button type="button" class="btn ghost" data-a="no">Cancel</button>
+          <button type="button" class="btn danger" id="unGo">Uninstall</button>
+        </div>
+      </form>`);
+    D.$('#unBk', m).onclick = async () => D.download(`daybook-backup-${D.today()}.json`, await D.exportBackup(), 'application/json');
+    D.$('[data-a="no"]', m).onclick = () => D.closeModal();
+    const box = D.$('#unData', m), go = D.$('#unGo', m);
+    box.onchange = () => { go.textContent = box.checked ? 'Uninstall and delete data' : 'Uninstall'; };
+    go.onclick = async () => {
+      go.disabled = true; go.textContent = 'Uninstalling…';
+      try {
+        if (box.checked) { D.editors.reset(); await D.resetAll(); }
+        await native.invoke('uninstall', { deleteData: box.checked });
+      } catch (e) {
+        go.disabled = false; go.textContent = 'Uninstall';
+        D.toast(String(e), 'err');
+      }
     };
   }
 

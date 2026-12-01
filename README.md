@@ -11,8 +11,9 @@ A private work dashboard you set up for your own job. It covers:
 Everything stays on your computer: no account, no server, no internet.
 
 **Download:** see [Releases](../../releases).
-- `Daybook-2.0.0-setup.exe` (7.0 MB; Windows shows 6.6 MB) installs for your user, no admin needed.
+- `Daybook-2.1.0-setup.exe` (7.0 MB; Windows shows 6.6 MB) installs for your user, no admin needed.
 - `Daybook.exe` (9.0 MB; Windows shows 8.6 MB) runs without installing.
+- `Daybook-2.1.0-mac.dmg` is the Mac app, for Apple Silicon and Intel Macs.
 - Or download the source and open `index.html` in Chrome or Edge.
 
 ![The overview: your own KPIs with targets, a daily chart, breakdowns and recent entries](docs/screens/overview.png)
@@ -43,15 +44,23 @@ Everything stays on your computer: no account, no server, no internet.
 
 ## Desktop app (Windows)
 The same app in its own window, offline, in two forms:
-- **Installer:** `Daybook-2.0.0-setup.exe`, 7.0 MB (Windows shows 6.6 MB).
+- **Installer:** `Daybook-2.1.0-setup.exe`, 7.0 MB (Windows shows 6.6 MB).
   - It installs for you only, with no admin rights, and adds Start menu and desktop shortcuts.
   - It appears in **Settings > Apps** with a full uninstaller.
+  - **To uninstall:** in Daybook, **Settings > Data > Uninstall Daybook…**, or Windows **Settings > Apps**. Daybook offers a backup first and keeps your data unless you tick **Also delete my data**.
 - **Portable:** `Daybook.exe`, 9.0 MB (Windows shows 8.6 MB). Double-click it from any folder, a USB stick, or your Desktop.
 - **Needs:** Windows 10 or 11, which already include the WebView2 runtime it uses.
 - **Your data:** it keeps its own data, separate from the browser version, in `%LOCALAPPDATA%\app.daybook.desktop`.
   - To move your data between the two versions: **Settings > Data > Download backup** in one, then in the other use **Settings > Data > Choose backup…** (or **Restore a backup** on its first setup screen).
 - **Files you save:** backups, CSV and Markdown exports go straight to your Downloads folder. A file never overwrites another with the same name.
 - **Work laptops:** a locked-down laptop may block running a new `.exe`. The browser version (`index.html`) still works there.
+
+## Mac app
+- **Install:** open `Daybook-2.1.0-mac.dmg` and drag Daybook to Applications. It runs on macOS 10.15 or later, on Apple Silicon and Intel.
+- **First open:** the app is not signed by Apple, so the Mac blocks it once. Open **System Settings > Privacy & Security**, scroll down, and click **Open Anyway** next to Daybook. On macOS 14 or earlier you can instead right-click Daybook in Applications and choose **Open**.
+- **Your data:** kept in your user Library, separate from the browser version. Move it with a backup, as above.
+- **To uninstall:** **Settings > Data > Uninstall Daybook…** moves it to the Trash, or drag it to the Trash yourself.
+- **Building it:** GitHub builds it on its Mac machines (Actions tab > **Build Mac app** > Run workflow), or on a Mac run `sh desktop/build-mac.sh`.
 
 ## Daily use
 | Task | Where |
