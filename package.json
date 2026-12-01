@@ -4,7 +4,9 @@
   "private": true,
   "description": "Private work dashboard. The app needs no install: open index.html. This file only sets up the tests.",
   "scripts": {
-    "test": "node tests/e2e.mjs && node tests/custom.mjs && node tests/ai.mjs",
+    "test": "node tests/e2e.mjs && node tests/custom.mjs && node tests/labels.mjs && node tests/ai.mjs",
+    "test:labels": "node tests/labels.mjs",
+    "test:uninstall": "powershell -ExecutionPolicy Bypass -File tests/uninstall.ps1",
     "test:custom": "node tests/custom.mjs",
     "test:e2e": "node tests/e2e.mjs",
     "test:ai": "node tests/ai.mjs",

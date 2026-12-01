@@ -6,6 +6,7 @@ Read this before changing anything. It applies to Claude, ChatGPT/Codex, Cursor,
 A private, single-user work dashboard that any office worker sets up for their own job. It:
 - starts with a five-step setup wizard (template, work types, fields, KPIs, review)
 - lets each person define their own work types, fields, statuses and KPIs, and change them later in Settings
+- lets each person rename the parts every entry has (Date, Work type, Title, Status, Notes). Never hard-code those words in the UI or CSV: use `D.label('date' | 'type' | 'title' | 'status' | 'notes' | 'titleHint')` from `js/store.js`
 - logs work and shows their KPIs, charts and breakdowns for a date range, plus a clickable calendar
 - records productivity screenshots with confirmed figures (offline OCR)
 - cleans up meeting notes (offline formatter, optional AI)
@@ -48,7 +49,7 @@ It runs by **double-clicking `index.html`** on a locked-down work laptop: no ser
 | `js/store.js` | State (`D.state`), the setup (`config`), **KPI engine** (`D.kpiValue`, `D.breakdown`, `D.kpiTarget`), save and delete functions, version-1 migration, backup/restore, setup export/import, CSV |
 | `js/templates.js` | Starter setups (Designer, Developer, Support, Sales, Finance, General, Blank) and their sample-data hints |
 | `js/sample.js` | Removable demo data, generated for whatever setup is active |
-| `js/editors.js` | Shared list + edit-panel editors for types, fields, statuses, KPIs and dashboard breakdowns (used by the wizard and Settings) |
+| `js/editors.js` | Shared list + edit-panel editors for types, fields, statuses, KPIs and dashboard breakdowns (used by the wizard and Settings). The fields editor also renames the five parts every entry has (`config.labels`) |
 | `js/wizard.js` | First-run setup wizard; shows while `settings.setupDone` is false |
 | `js/ui.js` | Toast, modal, confirm, range bar, entry list items |
 | `js/charts.js` | Hand-built SVG charts (daily stacked bars, sparklines, share bars) |

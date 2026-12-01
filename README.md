@@ -72,6 +72,7 @@ The same app in its own window, offline, in two forms:
 | Productivity screenshot | **Snapshots > New snapshot**: upload a PNG or JPG, optionally click *Suggest from image (OCR)*, check the values, **Confirm and save** |
 | Meeting notes | **Meeting notes > New note**: paste or upload `.txt`/`.md`, fix the text, **Format offline**, edit, then **Approve**, copy or download `.md`, and link it to an entry |
 | Change what you track | **Settings**: Work types, Fields, KPIs, Dashboard (breakdowns), Templates |
+| Rename Date, Work type, Title, Status or Notes | **Settings > Fields**, under *On every entry*. The new names show on the entry form, work log, KPI conditions and CSV |
 | Share your setup with a colleague | **Settings > Templates > Export setup**. They use **Import setup**; no entries are shared |
 
 ## How KPIs are counted

@@ -15,8 +15,8 @@
       </header>
       <form class="filters card" role="search" aria-label="Filter entries" onsubmit="return false">
         <label class="fld grow"><span>Search</span><input type="search" name="q" value="${esc(F.q)}" placeholder="Title, notes or any field"></label>
-        <label class="fld"><span>Type</span><select name="type"><option value="">All types</option>${S.types.map(t => `<option value="${t.id}" ${F.type === t.id ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>
-        <label class="fld"><span>Status</span><select name="status"><option value="">Any</option>${D.statusNames().map(s => `<option ${F.status === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></label>
+        <label class="fld"><span>${esc(D.label('type'))}</span><select name="type"><option value="">All types</option>${S.types.map(t => `<option value="${t.id}" ${F.type === t.id ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>
+        <label class="fld"><span>${esc(D.label('status'))}</span><select name="status"><option value="">Any</option>${D.statusNames().map(s => `<option ${F.status === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></label>
         <label class="fld"><span>From</span><input type="date" name="from" value="${esc(F.from)}"></label>
         <label class="fld"><span>To</span><input type="date" name="to" value="${esc(F.to)}"></label>
         ${S.config.fields.filter(f => f.kind === 'bool').map(f => `<label class="fld check"><input type="checkbox" name="flag" value="${esc(f.id)}" ${F.flags.includes(f.id) ? 'checked' : ''}><span>${esc(f.name)} only</span></label>`).join('')}

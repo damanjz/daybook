@@ -508,3 +508,5 @@ ul.plain .dot { align-self: center; }
   .cal-card { padding: 12px 8px; }
   .cal-grid { gap: 2px; }
 }
+.ed-sub { margin-top: 18px; }
+.mv:empty { width: 22px; flex: none; }

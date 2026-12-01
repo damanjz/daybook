@@ -81,7 +81,9 @@
   /* ================= fields ================= */
   E.fields = function (el) {
     const S = D.state, list = S.config.fields;
-    if (sel.fields && sel.fields !== 'new' && !list.some(f => f.id === sel.fields)) sel.fields = null;
+    const BASE = ['date', 'type', 'title', 'status', 'notes'];
+    const baseKey = String(sel.fields || '').startsWith('base:') ? sel.fields.slice(5) : null;
+    if (sel.fields && sel.fields !== 'new' && !baseKey && !list.some(f => f.id === sel.fields)) sel.fields = null;
     const cur = sel.fields === 'new' ? { name: '', kind: 'text', unit: '', options: [], required: false } : list.find(f => f.id === sel.fields);
     const usage = cur && sel.fields !== 'new' ? D.fieldUsage(cur.id) : { types: [], kpis: [], entries: 0 };
     el.innerHTML = shell(`
@@ -89,8 +91,9 @@
       <ul class="ed-rows" role="list">${list.map((f, i) => { const u = S.types.filter(t => t.fields.includes(f.id)); return `<li class="${f.id === sel.fields ? 'on' : ''}">
         ${moveBtns(f.id, i, list.length, 'f')}
         <button type="button" class="ed-row" data-open="${esc(f.id)}"><b>${esc(f.name)}</b>
-        <span class="muted small">${esc([kindLabel(f.kind), f.unit, f.options && f.options.length ? f.options.length + ' options' : '', f.required ? 'required' : '', u.length ? 'on ' + u.map(t => t.name).join(' and ') : 'not used'].filter(Boolean).join(', '))}</span></button></li>`; }).join('') || '<li class="muted small" style="padding:10px 0">No fields yet. Add one for anything you want to record or count.</li>'}</ul>`,
-      cur ? `<form class="ed-form" novalidate>
+        <span class="muted small">${esc([kindLabel(f.kind), f.unit, f.options && f.options.length ? f.options.length + ' options' : '', f.required ? 'required' : '', u.length ? 'on ' + u.map(t => t.name).join(' and ') : 'not used'].filter(Boolean).join(', '))}</span></button></li>`; }).join('') || '<li class="muted small" style="padding:10px 0">No fields yet. Add one for anything you want to record or count.</li>'}</ul>
+      ${baseRows(BASE, sel.fields)}`,
+      baseKey ? basePanel(BASE, baseKey) : cur ? `<form class="ed-form" novalidate>
         <h3 class="eyebrow">${sel.fields === 'new' ? 'New field' : 'Edit field'}</h3>
         <label class="fld"><span>Name</span><input name="name" value="${esc(cur.name)}" placeholder="for example Client, Pages, Hours on call" autofocus></label>
         <label class="fld"><span>Kind</span><select name="kind">${Object.entries(D.FIELD_KINDS).map(([k, v]) => `<option value="${k}" ${k === cur.kind ? 'selected' : ''}>${esc(v.label)}</option>`).join('')}</select>
@@ -111,6 +114,7 @@
     const move = async (id, dir) => { const arr = list.slice(), i = arr.findIndex(f => f.id === id), j = i + dir; [arr[i], arr[j]] = [arr[j], arr[i]]; await D.saveConfig({ fields: arr }); rerender(); };
     el.querySelectorAll('[data-f-up]').forEach(b => b.onclick = () => move(b.dataset.fUp, -1));
     el.querySelectorAll('[data-f-down]').forEach(b => b.onclick = () => move(b.dataset.fDown, 1));
+    if (baseKey) return bindBase(el, list, BASE, baseKey, rerender);
     const form = el.querySelector('.ed-form'); if (!form) return;
     const err = form.querySelector('.err');
     const sync = () => {
@@ -131,7 +135,7 @@
       ev.preventDefault();
       const name = form.name.value.trim(), kind = form.kind.value;
       if (!name) { err.textContent = 'Give the field a name.'; form.name.focus(); return; }
-      if (['title', 'date', 'type', 'status', 'notes'].includes(name.toLowerCase())) { err.textContent = `"${name}" is already on every entry.`; return; }
+      if (['title', 'date', 'type', 'status', 'notes'].some(k => k === name.toLowerCase() || D.label(k).toLowerCase() === name.toLowerCase())) { err.textContent = `"${name}" is already on every entry.`; return; }
       if (list.some(f => f.id !== cur.id && f.name.toLowerCase() === name.toLowerCase())) { err.textContent = 'Another field has that name.'; return; }
       const options = [...new Set(form.options.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean))];
       if (D.FIELD_KINDS[kind].options && !options.length) { err.textContent = 'Add at least one option, one per line.'; form.options.focus(); return; }
@@ -146,6 +150,44 @@
       sel.fields = saved.id; rerender(); D.toast('Field saved');
     };
   };
+
+  // Date, work type, title, status and notes are on every entry. They cannot be removed, only renamed,
+  // so a team can use its own words ("Task", "Ticket", "Job"). Listed under the custom fields.
+  const BASE_ABOUT = { date: 'Date', type: 'Pick from your work types', title: 'Short text, required', status: 'Pick from your statuses', notes: 'Long text' };
+  function baseRows(keys, on) {
+    return `<div class="ed-head ed-sub"><h3 class="eyebrow">On every entry</h3></div>
+      <ul class="ed-rows" role="list">${keys.map(k => { const renamed = D.label(k) !== D.BASE_LABELS[k]; return `<li class="${on === 'base:' + k ? 'on' : ''}"><span class="mv" aria-hidden="true"></span>
+        <button type="button" class="ed-row" data-open="base:${k}"><b>${esc(D.label(k))}</b><span class="muted small">${esc([BASE_ABOUT[k], renamed ? 'renamed from ' + D.BASE_LABELS[k] : ''].filter(Boolean).join(', '))}</span></button></li>`; }).join('')}</ul>`;
+  }
+  function basePanel(keys, k) {
+    const isTitle = k === 'title', renamed = D.label(k) !== D.BASE_LABELS[k] || (isTitle && D.label('titleHint') !== D.BASE_LABELS.titleHint);
+    return `<form class="ed-form" novalidate>
+        <h3 class="eyebrow">Rename "${esc(D.BASE_LABELS[k])}"</h3>
+        <p class="hint">Every entry has this, so it cannot be removed. Give it the name your team uses. The new name shows on the entry form, the work log, KPI conditions and CSV exports.</p>
+        <label class="fld"><span>Name</span><input name="name" maxlength="30" value="${esc(D.label(k))}" placeholder="${esc(D.BASE_LABELS[k])}" autofocus></label>
+        ${isTitle ? `<label class="fld"><span>Example text <small>shown in the empty box</small></span><input name="hint" maxlength="80" value="${esc(D.label('titleHint'))}" placeholder="${esc(D.BASE_LABELS.titleHint)}"></label>` : ''}
+        <p class="err" role="alert"></p>
+        <div class="actions">${renamed ? '<button type="button" class="btn ghost" data-reset>Use the original name</button>' : ''}<span class="spacer"></span><button type="button" class="btn ghost" data-cancel>Close</button><button type="submit" class="btn primary">Save name</button></div>
+      </form>`;
+  }
+  function bindBase(el, list, keys, k, rerender) {
+    const isTitle = k === 'title', form = el.querySelector('.ed-form'), err = form.querySelector('.err');
+    const save = async patch => {
+      const labels = { ...D.state.config.labels, ...patch };
+      Object.keys(labels).forEach(x => { if (!labels[x] || labels[x] === D.BASE_LABELS[x]) delete labels[x]; });
+      await D.saveConfig({ labels }); rerender(); D.toast('Name saved');
+    };
+    form.querySelector('[data-cancel]').onclick = () => { sel.fields = null; rerender(); };
+    const reset = form.querySelector('[data-reset]');
+    if (reset) reset.onclick = () => save(isTitle ? { [k]: '', titleHint: '' } : { [k]: '' });
+    form.onsubmit = async ev => {
+      ev.preventDefault();
+      const name = form.name.value.trim() || D.BASE_LABELS[k], lower = name.toLowerCase();
+      if (keys.some(o => o !== k && D.label(o).toLowerCase() === lower)) { err.textContent = `"${name}" is already the name of another part of the entry.`; return; }
+      if (list.some(f => f.name.toLowerCase() === lower)) { err.textContent = `"${name}" is already a field. Pick another name.`; return; }
+      await save(isTitle ? { [k]: name, titleHint: form.hint.value.trim() } : { [k]: name });
+    };
+  }
 
   /* ================= statuses ================= */
   E.statuses = function (el) {
@@ -241,7 +283,7 @@
     el.querySelectorAll('[data-show]').forEach(c => c.onchange = async () => { await D.saveKpi({ ...D.kpi(c.dataset.show), show: c.checked }); });
     const form = el.querySelector('.ed-form'); if (!form) return;
     const err = form.querySelector('.err'), rows = form.querySelector('.cond-rows');
-    const condFields = [{ id: 'type', name: 'Type' }, { id: 'status', name: 'Status' }, ...S.config.fields];
+    const condFields = [{ id: 'type', name: D.label('type') }, { id: 'status', name: D.label('status') }, ...S.config.fields];
     const drawConds = () => {
       rows.innerHTML = draft.filters.map((c, i) => `<div class="cond">
         <select data-cf="${i}" aria-label="Condition ${i + 1} field">${condFields.map(f => `<option value="${esc(f.id)}" ${c.field === f.id ? 'selected' : ''}>${esc(f.name)}</option>`).join('')}</select>

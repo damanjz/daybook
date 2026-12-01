@@ -123,7 +123,7 @@ check('Work log type filter', (await page.locator('#logList .entry').count()) ==
 const [csvDl] = await Promise.all([page.waitForEvent('download'), page.locator('#csvBtn').click()]);
 const csvPath = TMP + '/log.csv'; await csvDl.saveAs(csvPath);
 const csv = fs.readFileSync(csvPath, 'utf8');
-check('CSV export has a column per field and all rows', csv.includes('Date,Type,Title,Status') && csv.includes('Assets (assets)') && csv.split('\n').length > 50);
+check('CSV export has a column per field and all rows', csv.includes('Date,Work type,Title,Status') && csv.includes(',Assets,') && !csv.includes('(assets)') && csv.split('\n').length > 50);
 
 // ---- snapshot: OCR suggestions, editable, saved only on confirm ----
 const shotPage = await ctx.newPage();

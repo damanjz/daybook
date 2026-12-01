@@ -90,8 +90,15 @@
   }
   const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 
+  // names of the parts every entry has; people rename them in Settings > Fields ("Task" instead of "Title")
+  D.BASE_LABELS = { date: 'Date', type: 'Work type', title: 'Title', status: 'Status', notes: 'Notes', titleHint: 'What did you work on?' };
+  D.label = key => ((S.config && S.config.labels && S.config.labels[key]) || '').trim() || D.BASE_LABELS[key];
+  // "Batches (batches)" says the same thing twice: show a unit only when it adds something
+  D.unitNote = f => f.unit && f.unit.trim().toLowerCase() !== f.name.trim().toLowerCase() ? f.unit : '';
+
   function normalizeConfig() {
     const c = S.config;
+    c.labels = Object.assign({}, c.labels || {});
     c.fields = c.fields || []; c.statuses = c.statuses && c.statuses.length ? c.statuses : [{ name: 'Done', done: true }];
     c.kpis = c.kpis || []; c.dashboard = Object.assign({ chart: 'types', breakdowns: [] }, c.dashboard || {});
     c.kpis.forEach((k, i) => { if (k.order == null) k.order = i; });   // templates list KPIs in display order
@@ -251,7 +258,7 @@
   };
   D.OPS = { is: 'is', isnot: 'is not', gt: 'is more than', lt: 'is less than', gte: 'is at least', lte: 'is at most', contains: 'contains', set: 'is filled in', unset: 'is empty' };
   D.describeFilter = c => {
-    const name = c.field === 'type' ? 'Type' : c.field === 'status' ? 'Status' : (D.field(c.field) || {}).name;
+    const name = c.field === 'type' ? D.label('type') : c.field === 'status' ? D.label('status') : (D.field(c.field) || {}).name;
     if (!name) return '';
     let v = c.value;
     if (c.field === 'type') v = D.type(v).name;
@@ -343,15 +350,15 @@
     // keep fields that existing entries or kept types still use
     const fieldIds = new Set(t.fields.map(f => f.id));
     const kept = (S.config ? S.config.fields : []).filter(f => !fieldIds.has(f.id) && S.types.some(x => x.fields.includes(f.id)));
-    await D.saveConfig({ template: t.id, fields: [...t.fields, ...kept], statuses: t.statuses, kpis: t.kpis, dashboard: t.dashboard }, { quiet: true });
+    await D.saveConfig({ template: t.id, fields: [...t.fields, ...kept], statuses: t.statuses, kpis: t.kpis, dashboard: t.dashboard, ...(t.labels ? { labels: t.labels } : {}) }, { quiet: true });
     sortTypes(); emit('config');
   };
   D.exportSetup = () => JSON.stringify({ app: 'daybook', kind: 'setup', version: 2, exportedAt: new Date().toISOString(),
-    name: S.config.template || 'custom', types: S.types, fields: S.config.fields, statuses: S.config.statuses, kpis: S.config.kpis, dashboard: S.config.dashboard }, null, 2);
+    name: S.config.template || 'custom', types: S.types, fields: S.config.fields, statuses: S.config.statuses, kpis: S.config.kpis, dashboard: S.config.dashboard, labels: S.config.labels }, null, 2);
   D.importSetup = async text => {
     let d; try { d = JSON.parse(text); } catch { throw new Error('That file is not valid JSON.'); }
     if (d.app !== 'daybook' || d.kind !== 'setup' || !Array.isArray(d.types) || !Array.isArray(d.fields)) throw new Error('That file is not a Daybook setup.');
-    await D.applyTemplate({ id: d.name || 'imported', types: d.types, fields: d.fields, statuses: d.statuses || S.config.statuses, kpis: d.kpis || [], dashboard: d.dashboard || {} });
+    await D.applyTemplate({ id: d.name || 'imported', types: d.types, fields: d.fields, statuses: d.statuses || S.config.statuses, kpis: d.kpis || [], dashboard: d.dashboard || {}, labels: d.labels });
   };
 
   /* ---------- notes ---------- */
@@ -406,7 +413,7 @@
   };
   D.entriesCSV = () => {
     const fields = S.config.fields;
-    const head = ['Date', 'Type', 'Title', 'Status', ...fields.map(f => f.name + (f.unit ? ` (${f.unit})` : '')), 'Notes'];
+    const head = [D.label('date'), D.label('type'), D.label('title'), D.label('status'), ...fields.map(f => f.name + (D.unitNote(f) ? ` (${D.unitNote(f)})` : '')), D.label('notes')];
     const rows = [...S.entries].sort((a, b) => a.date.localeCompare(b.date)).map(e => [
       e.date, D.type(e.type).name, e.title, e.status,
       ...fields.map(f => { const v = D.hasField(e, f.id) ? e[f.id] : ''; return Array.isArray(v) ? v.join('; ') : typeof v === 'boolean' ? (v ? 'yes' : '') : v; }),

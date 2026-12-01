@@ -3,7 +3,7 @@
   const { esc } = D;
 
   D.fieldInput = function (f, v, { idPrefix = 'f_' } = {}) {
-    const id = idPrefix + f.id, label = esc(f.name) + (f.unit && f.kind === 'number' ? ` <small>(${esc(f.unit)})</small>` : '') + (f.required ? '' : ' <small>optional</small>');
+    const id = idPrefix + f.id, label = esc(f.name) + (D.unitNote(f) && f.kind === 'number' ? ` <small>(${esc(D.unitNote(f))})</small>` : '') + (f.required ? '' : ' <small>optional</small>');
     const err = `<em class="err" id="${id}_err"></em>`;
     const val = v == null ? '' : v;
     const attrs = `id="${id}" name="${esc(f.id)}" data-kind="${f.kind}" aria-describedby="${id}_err" ${f.required ? 'aria-required="true"' : ''}`;
@@ -63,13 +63,13 @@
           <button type="button" class="icon-btn" data-close aria-label="Close">Close</button>
         </header>
         <div class="grid2">
-          <label class="fld"><span>Date</span><input name="date" type="date" required value="${esc(e.date)}" aria-describedby="c_date_err"><em class="err" id="c_date_err"></em></label>
-          <label class="fld"><span>Work type</span><select name="type">${S.types.map(t => `<option value="${esc(t.id)}" ${t.id === e.type ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>
-          <label class="fld wide"><span>Title</span><input name="title" type="text" required maxlength="160" value="${esc(e.title)}" placeholder="What did you work on?" autofocus aria-describedby="c_title_err"><em class="err" id="c_title_err"></em></label>
-          <label class="fld"><span>Status</span><select name="status">${D.statusNames().map(s => `<option ${s === e.status ? 'selected' : ''}>${esc(s)}</option>`).join('')}${e.status && !D.statusNames().includes(e.status) ? `<option selected>${esc(e.status)}</option>` : ''}</select></label>
+          <label class="fld"><span>${esc(D.label('date'))}</span><input name="date" type="date" required value="${esc(e.date)}" aria-describedby="c_date_err"><em class="err" id="c_date_err"></em></label>
+          <label class="fld"><span>${esc(D.label('type'))}</span><select name="type">${S.types.map(t => `<option value="${esc(t.id)}" ${t.id === e.type ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>
+          <label class="fld wide"><span>${esc(D.label('title'))}</span><input name="title" type="text" required maxlength="160" value="${esc(e.title)}" placeholder="${esc(D.label('titleHint'))}" autofocus aria-describedby="c_title_err"><em class="err" id="c_title_err"></em></label>
+          <label class="fld"><span>${esc(D.label('status'))}</span><select name="status">${D.statusNames().map(s => `<option ${s === e.status ? 'selected' : ''}>${esc(s)}</option>`).join('')}${e.status && !D.statusNames().includes(e.status) ? `<option selected>${esc(e.status)}</option>` : ''}</select></label>
           <span></span>
           <div class="wide grid2" id="typeFields"></div>
-          <label class="fld wide"><span>Notes <small>optional</small></span><textarea name="notes" rows="2">${esc(e.notes || '')}</textarea></label>
+          <label class="fld wide"><span>${esc(D.label('notes'))} <small>optional</small></span><textarea name="notes" rows="2">${esc(e.notes || '')}</textarea></label>
         </div>
         <footer class="actions">
           ${existing ? '<button type="button" class="btn ghost danger-text" data-delete>Delete</button>' : ''}
