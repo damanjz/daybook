@@ -1,0 +1,21 @@
+board: daybook-promo-60 (1920x1080, 30 fps, 60 s). One loop: a finance analyst sets Daybook up, makes it theirs, logs work and sees it counted.
+All footage is real captures of the app (Finance template, sample data), with a real cursor composited at measured element positions.
+Numbers: 7 templates, 5 setup steps, 11 field kinds (js/store.js FIELD_KINDS), 8.6 MB exe as Windows counts it (desktop/out), 25,000 entries tested and 42 ms slowest screen (tests/limits.mjs).
+
+| # | time | on screen | caption (no voice) | payoff |
+|---|---|---|---|---|
+| 1 | 0:00-0:03 | Close on the KPI card "Invoices processed": the number counts up, the target bar fills | Count the work your job is judged on. | hook: a real number moving |
+| 2 | 0:03-0:07 | Camera pulls back to the whole Finance dashboard; the day-cell logo lights its centre cell, "Daybook" lands | Daybook. A private work dashboard for any job. | the name |
+| 3 | 0:07-0:14 | Setup step 1: the cursor picks Finance from the 7 templates; the step rail runs 1 to 5 | Set up in five steps. Seven starting templates. | setup is fast |
+| 4 | 0:14-0:21 | Fields: the cursor adds "Cost centre", a choice field (Finance ops, Treasury, Tax), and ticks it on Invoice batch | Name your own fields. Eleven kinds, from yes/no to durations. | it is theirs |
+| 5 | 0:21-0:29 | KPIs: the cursor builds "HQ invoices" (sum of Invoices where Entity is HQ and status is done, target 80 a week); the live preview shows the value | Build your own KPIs, with conditions and targets. | the core proof |
+| 6 | 0:29-0:35 | The N key; the entry form fills (Invoice batch, 55 invoices), Save; cut to the KPI card ticking up by 55 | Press N to log. Your dashboard updates at once. | the loop closes |
+| 7 | 0:35-0:40 | Calendar month; the cursor clicks a day; the day panel opens | Every day, one click away. | memory |
+| 8 | 0:40-0:45 | Snapshots: a productivity screenshot, OCR suggestions fill the values, Confirm | Reads productivity screenshots offline. You confirm every number. | trust |
+| 9 | 0:45-0:50 | Meeting notes: rough lines become Decisions and Action Items with owners and Review flags | Turns rough meeting notes into clear actions. | the extra |
+| 10 | 0:50-0:55 | Three fact cards appear one by one: "8.6 MB" (Windows app with an installer, or one HTML file), "No account" (no server, your data stays on your computer), "25,000" counting up (entries tested; the slowest screen drew in 42 ms) | Runs on your computer. | private and solid |
+| 11 | 0:55-1:00 | End card: logo, Daybook, one line, the place to get it | Daybook. A private work dashboard for any job. github.com/damanjz/daybook | the ask |
+
+square (1080x1080): the same 11 scenes; captures cropped tighter around the cursor's work, captions above the footage.
+15 s loop: scenes 1, 5, 6 and 11, shortened; the last frame matches the first so it loops.
+music: a soft, steady pulse in a major key (synth pluck and pad from Tone.js), lifting at scene 6 and resolving on the end card.

@@ -1,0 +1,1 @@
+Read and follow `AGENTS.md` in this folder before making any change. It has the constraints (works from file://, no modules or CDNs, single source for metric rules, API keys never in backups), the file map, and how to run the tests (`npm install` once, then `npm test`).

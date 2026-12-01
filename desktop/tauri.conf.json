@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Daybook",
+  "mainBinaryName": "Daybook",
+  "version": "2.0.0",
+  "identifier": "app.daybook.desktop",
+  "build": {
+    "frontendDist": "./dist"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Daybook",
+    "copyright": "Daybook",
+    "category": "Productivity",
+    "shortDescription": "A private work dashboard for any job",
+    "longDescription": "Log your work, track your own KPIs, see every day on a calendar. Everything stays on your computer.",
+    "homepage": "https://github.com/damanjz/daybook",
+    "icon": ["icons/icon.ico"],
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true },
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "headerImage": "icons/installer-header.bmp",
+        "sidebarImage": "icons/installer-sidebar.bmp",
+        "startMenuFolder": "Daybook",
+        "displayLanguageSelector": false,
+        "languages": ["English"],
+        "compression": "lzma"
+      }
+    }
+  }
+}

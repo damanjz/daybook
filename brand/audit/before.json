@@ -1,0 +1,572 @@
+{
+  "totals": {
+    "fontFamilies": [
+      "Segoe UI Variable Text",
+      "Cambria"
+    ],
+    "maxSizesOnAScreen": 14,
+    "borderPlusShadow": 156,
+    "lowContrastText": 3,
+    "transitionAll": 15,
+    "allCapsElements": 72,
+    "dashes": 18,
+    "maxMiddleDotsOnALine": 6,
+    "bannedWords": [],
+    "bannedStructures": 0,
+    "phoneTargetsUnder44": 406,
+    "overlaysOnLoad": 0,
+    "reducedMotionLeaks": 0
+  },
+  "report": {
+    "wizard@375": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 8,
+      "radiusTop": "50% on 46%",
+      "borderShadow": 1,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 1,
+      "dashes": 0,
+      "maxDots": 0,
+      "banned": [],
+      "structs": [],
+      "smallTargets": 11,
+      "overlays": 0
+    },
+    "overview@375": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 13,
+      "radiusTop": "50% on 32%",
+      "borderShadow": 12,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [
+        "toast show"
+      ],
+      "caps": 6,
+      "dashes": 1,
+      "maxDots": 6,
+      "banned": [],
+      "structs": [],
+      "smallTargets": 26,
+      "overlays": 0
+    },
+    "log@375": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 9,
+      "radiusTop": "50% on 43%",
+      "borderShadow": 24,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [
+        "toast show"
+      ],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 6,
+      "banned": [],
+      "structs": [],
+      "smallTargets": 178,
+      "overlays": 0
+    },
+    "calendar@375": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 12,
+      "radiusTop": "7px on 47%",
+      "borderShadow": 3,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [
+        "toast show"
+      ],
+      "caps": 7,
+      "dashes": 0,
+      "maxDots": 4,
+      "banned": [],
+      "structs": [],
+      "smallTargets": 52,
+      "overlays": 0
+    },
+    "snapshots@375": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 8,
+      "radiusTop": "9px on 31%",
+      "borderShadow": 2,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [
+        "toast show"
+      ],
+      "caps": 0,
+      "dashes": 1,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": 14,
+      "overlays": 0
+    },
+    "notes@375": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 8,
+      "radiusTop": "8px on 18%",
+      "borderShadow": 2,
+      "lowContrast": 1,
+      "lowContrastSample": [
+        "div.toast \"Setup done. Press N any \" 2.34"
+      ],
+      "transAll": [
+        "toast"
+      ],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": 11,
+      "overlays": 0
+    },
+    "settings/kpis@375": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 8,
+      "radiusTop": "0px on 46%",
+      "borderShadow": 2,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 4,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": 42,
+      "overlays": 0
+    },
+    "settings/fields@375": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 8,
+      "radiusTop": "0px on 43%",
+      "borderShadow": 2,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 1,
+      "dashes": 0,
+      "maxDots": 2,
+      "banned": [],
+      "structs": [],
+      "smallTargets": 45,
+      "overlays": 0
+    },
+    "settings/templates@375": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 9,
+      "radiusTop": "9px on 29%",
+      "borderShadow": 4,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 3,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": 27,
+      "overlays": 0
+    },
+    "wizard@768": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 9,
+      "radiusTop": "50% on 46%",
+      "borderShadow": 1,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 2,
+      "dashes": 0,
+      "maxDots": 0,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "overview@768": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 14,
+      "radiusTop": "50% on 33%",
+      "borderShadow": 12,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [
+        "toast show"
+      ],
+      "caps": 6,
+      "dashes": 1,
+      "maxDots": 6,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "log@768": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 11,
+      "radiusTop": "50% on 43%",
+      "borderShadow": 24,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [
+        "toast show"
+      ],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 6,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "calendar@768": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 13,
+      "radiusTop": "10px on 57%",
+      "borderShadow": 3,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [
+        "toast show"
+      ],
+      "caps": 7,
+      "dashes": 0,
+      "maxDots": 4,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "snapshots@768": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 10,
+      "radiusTop": "9px on 29%",
+      "borderShadow": 2,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [
+        "toast show"
+      ],
+      "caps": 0,
+      "dashes": 1,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "notes@768": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 10,
+      "radiusTop": "10px on 25%",
+      "borderShadow": 2,
+      "lowContrast": 1,
+      "lowContrastSample": [
+        "div.toast \"Setup done. Press N any \" 2.42"
+      ],
+      "transAll": [
+        "toast"
+      ],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "settings/kpis@768": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 10,
+      "radiusTop": "0px on 56%",
+      "borderShadow": 2,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 6,
+      "dashes": 6,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "settings/fields@768": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 10,
+      "radiusTop": "0px on 38%",
+      "borderShadow": 2,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 1,
+      "dashes": 0,
+      "maxDots": 2,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "settings/templates@768": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 11,
+      "radiusTop": "9px on 29%",
+      "borderShadow": 4,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 3,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "wizard@1440": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 9,
+      "radiusTop": "50% on 46%",
+      "borderShadow": 1,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 2,
+      "dashes": 0,
+      "maxDots": 0,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "overview@1440": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 14,
+      "radiusTop": "50% on 33%",
+      "borderShadow": 12,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [
+        "toast show"
+      ],
+      "caps": 6,
+      "dashes": 1,
+      "maxDots": 6,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "log@1440": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 11,
+      "radiusTop": "50% on 43%",
+      "borderShadow": 24,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [
+        "toast show"
+      ],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 6,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "calendar@1440": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 13,
+      "radiusTop": "10px on 57%",
+      "borderShadow": 3,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [
+        "toast show"
+      ],
+      "caps": 7,
+      "dashes": 0,
+      "maxDots": 4,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "snapshots@1440": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 10,
+      "radiusTop": "9px on 29%",
+      "borderShadow": 2,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [
+        "toast show"
+      ],
+      "caps": 0,
+      "dashes": 1,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "notes@1440": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 10,
+      "radiusTop": "10px on 25%",
+      "borderShadow": 2,
+      "lowContrast": 1,
+      "lowContrastSample": [
+        "div.toast \"Setup done. Press N any \" 3.53"
+      ],
+      "transAll": [
+        "toast"
+      ],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "settings/kpis@1440": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 10,
+      "radiusTop": "0px on 56%",
+      "borderShadow": 2,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 6,
+      "dashes": 6,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "settings/fields@1440": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 10,
+      "radiusTop": "0px on 38%",
+      "borderShadow": 2,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 1,
+      "dashes": 0,
+      "maxDots": 2,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "settings/templates@1440": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 11,
+      "radiusTop": "9px on 29%",
+      "borderShadow": 4,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 3,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "reducedMotion": 0
+  }
+}

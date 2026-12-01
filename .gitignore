@@ -1,0 +1,15 @@
+node_modules/
+tests/shots/
+tests/tmp/
+dist/
+desktop/dist/
+desktop/out/
+desktop/target/
+tests/tmp-custom/
+promo/out/
+promo/media/
+promo/fonts.gen.ts
+brand/audit/latest.json
+
+# design mockups (local only)
+mockups/

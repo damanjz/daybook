@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><title>OCR test</title></head><body>
+<pre id="out">running</pre>
+<script src="ocr.js"></script>
+<script>
+(async function () {
+  try {
+    var c = document.createElement('canvas'); c.width = 520; c.height = 170;
+    var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+    x.fillStyle = '#222'; x.font = '18px Arial, sans-serif';
+    ['Productive Time 6.5 hrs', 'Idle Time 42 min', 'Utilization 87 %', 'Active Applications 12'].forEach(function (t, i) { x.fillText(t, 20, 40 + i * 32); });
+    var blob = await new Promise(function (r) { c.toBlob(r, 'image/png'); });
+    var t0 = performance.now(), prog = [];
+    var res = await OCR.recognize(blob, function (p) { prog.push(Math.round(p * 100)); });
+    res.ms = Math.round(performance.now() - t0); res.progress = prog;
+    document.getElementById('out').textContent = JSON.stringify(res, null, 1);
+    document.title = 'DONE';
+  } catch (e) { document.getElementById('out').textContent = String(e && e.stack || e); document.title = 'ERR: ' + e; }
+})();
+</script></body></html>

@@ -1,0 +1,536 @@
+{
+  "totals": {
+    "fontFamilies": [
+      "Segoe UI Variable Text",
+      "Cambria"
+    ],
+    "maxSizesOnAScreen": 8,
+    "borderPlusShadow": 0,
+    "lowContrastText": 0,
+    "transitionAll": 0,
+    "allCapsElements": 0,
+    "dashes": 0,
+    "maxMiddleDotsOnALine": 1,
+    "bannedWords": [],
+    "bannedStructures": 0,
+    "phoneTargetsUnder44": 11,
+    "overlaysOnLoad": 0,
+    "reducedMotionLeaks": 0
+  },
+  "report": {
+    "wizard@375": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 5,
+      "radiusTop": "50% on 46%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 0,
+      "banned": [],
+      "structs": [],
+      "smallTargets": 0,
+      "overlays": 0
+    },
+    "overview@375": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 7,
+      "radiusTop": "50% on 33%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": 0,
+      "overlays": 0
+    },
+    "log@375": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 6,
+      "radiusTop": "50% on 43%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": 1,
+      "overlays": 0
+    },
+    "calendar@375": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 6,
+      "radiusTop": "7px on 48%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": 0,
+      "overlays": 0
+    },
+    "snapshots@375": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 5,
+      "radiusTop": "9px on 33%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": 0,
+      "overlays": 0
+    },
+    "notes@375": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 5,
+      "radiusTop": "8px on 20%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": 0,
+      "overlays": 0
+    },
+    "settings/kpis@375": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 6,
+      "radiusTop": "0px on 46%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": 8,
+      "overlays": 0
+    },
+    "settings/fields@375": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 5,
+      "radiusTop": "0px on 43%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": 1,
+      "overlays": 0
+    },
+    "settings/templates@375": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 5,
+      "radiusTop": "9px on 29%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": 1,
+      "overlays": 0
+    },
+    "wizard@768": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 6,
+      "radiusTop": "50% on 46%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 0,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "overview@768": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 8,
+      "radiusTop": "50% on 34%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "log@768": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 6,
+      "radiusTop": "50% on 43%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "calendar@768": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 5,
+      "radiusTop": "10px on 56%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "snapshots@768": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 5,
+      "radiusTop": "9px on 31%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "notes@768": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 6,
+      "radiusTop": "8px on 18%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "settings/kpis@768": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 6,
+      "radiusTop": "0px on 56%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "settings/fields@768": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 6,
+      "radiusTop": "0px on 38%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "settings/templates@768": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 5,
+      "radiusTop": "9px on 29%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "wizard@1440": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 6,
+      "radiusTop": "50% on 46%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 0,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "overview@1440": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 8,
+      "radiusTop": "50% on 34%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "log@1440": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 6,
+      "radiusTop": "50% on 43%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "calendar@1440": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 5,
+      "radiusTop": "10px on 56%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "snapshots@1440": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 5,
+      "radiusTop": "9px on 31%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "notes@1440": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 6,
+      "radiusTop": "8px on 18%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "settings/kpis@1440": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 6,
+      "radiusTop": "0px on 56%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "settings/fields@1440": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 6,
+      "radiusTop": "0px on 38%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "settings/templates@1440": {
+      "fonts": [
+        "Segoe UI Variable Text",
+        "Cambria"
+      ],
+      "sizes": 5,
+      "radiusTop": "9px on 29%",
+      "borderShadow": 0,
+      "lowContrast": 0,
+      "lowContrastSample": [],
+      "transAll": [],
+      "caps": 0,
+      "dashes": 0,
+      "maxDots": 1,
+      "banned": [],
+      "structs": [],
+      "smallTargets": null,
+      "overlays": 0
+    },
+    "reducedMotion": 0
+  }
+}

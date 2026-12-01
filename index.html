@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daybook</title>
+<meta name="description" content="Daybook: a private work dashboard. Log your work, track your own KPIs.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'> <rect x='2' y='2' width='60' height='60' rx='15' fill='#1b1a17'/> <g fill='#fbfaf7'> <rect x='14' y='14' width='10' height='10' rx='2.5' opacity='.28'/> <rect x='27' y='14' width='10' height='10' rx='2.5' opacity='.28'/> <rect x='40' y='14' width='10' height='10' rx='2.5' opacity='.28'/> <rect x='14' y='27' width='10' height='10' rx='2.5' opacity='.28'/> <rect x='27' y='27' width='10' height='10' rx='2.5'/> <rect x='40' y='27' width='10' height='10' rx='2.5' opacity='.28'/> <rect x='14' y='40' width='10' height='10' rx='2.5' opacity='.28'/> <rect x='27' y='40' width='10' height='10' rx='2.5' opacity='.28'/> <rect x='40' y='40' width='10' height='10' rx='2.5' opacity='.28'/> </g> </svg>">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <a class="brand" href="#/overview" aria-label="Daybook, go to overview"><span class="brand-mark" aria-hidden="true"></span><span class="brand-word">Daybook</span></a>
+    <ul class="nav" role="list">
+      <li><a href="#/overview" data-route="overview">Overview</a></li>
+      <li><a href="#/log" data-route="log">Work log</a></li>
+      <li><a href="#/calendar" data-route="calendar">Calendar</a></li>
+      <li><a href="#/snapshots" data-route="snapshots">Snapshots</a></li>
+      <li><a href="#/notes" data-route="notes">Meeting notes</a></li>
+      <li><a href="#/settings" data-route="settings">Settings</a></li>
+    </ul>
+    <a class="who" id="who" href="#/settings/general" title="Your profile"><span class="avatar" id="whoInitial" aria-hidden="true"></span><span class="who-text"><b id="whoName"></b><small id="whoSetup"></small></span></a>
+    <button class="btn-add" id="addEntryBtn" type="button" aria-keyshortcuts="n">
+      <span aria-hidden="true">+</span> Add entry <kbd>N</kbd>
+    </button>
+  </nav>
+  <div class="main-col">
+    <div id="sampleBanner" class="banner" hidden>
+      <span>Showing sample data so you can see how it works. Your own entries are kept separately.</span>
+      <button type="button" class="link" id="removeSampleBtn">Remove sample data</button>
+    </div>
+    <main id="view" tabindex="-1"></main>
+  </div>
+</div>
+<button class="fab" id="addEntryFab" type="button" aria-label="Add entry">+</button>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="wizard" hidden></div>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+
+<script src="js/util.js"></script>
+<script src="js/db.js"></script>
+<script src="js/store.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/sample.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/entry-form.js"></script>
+<script src="js/editors.js"></script>
+<script src="js/wizard.js"></script>
+<script src="js/notes-format.js"></script>
+<script src="js/ai.js"></script>
+<script src="vendor/ocr/ocr.js" onerror="window.OCR=null"></script>
+<script src="js/views/overview.js"></script>
+<script src="js/views/log.js"></script>
+<script src="js/views/calendar.js"></script>
+<script src="js/views/snapshots.js"></script>
+<script src="js/views/notes.js"></script>
+<script src="js/views/settings.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+title: Daybook promo
+for: office workers who want to track their own work (designers, developers, support, sales, finance), seen on LinkedIn, a portfolio, a team pitch and a launch page
+believe: Daybook counts what matters in my job, set up my way in a minute, and my data never leaves my computer.
+mode: pitch
+look: Daybook brand. Warm paper #f1efea, ink #1b1a17, one accent blue #2338d9, the day-cell logo. Serif headings (Cambria), Segoe UI text. Real app captures only, framed and moved like the approved FDE reels: clean motion graphics, every frame filled, upbeat.
+sound: no voice. A minimal music bed made in code (Tone.js), no samples with licences to check.
+deliverables:
+- daybook-promo-60: 1920x1080, 30 fps, 60 s (board: daybook-promo.board)
+- daybook-promo-60-square: 1080x1080, 30 fps, 60 s, same story re-laid
+- daybook-promo-15: 1920x1080, 30 fps, 15 s, loops cleanly
+rules:
+- Every number on screen is real and sourced in the file header (README, tests).
+- Copy is plain: no ad-speak, no "not X but Y", no slogans, no em dashes.
+- Text inside x 120..1800, y 100..980 (16:9); 80..1000 (square). Contrast at least 3:1.
+tasks:
+- [x] storyboard approved #gate (approved 2026-12-01; end card: github.com/damanjz/daybook)

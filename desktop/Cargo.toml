@@ -1,0 +1,21 @@
+[package]
+name = "daybook"
+version = "2.0.0"
+description = "Daybook: a private work dashboard"
+edition = "2021"
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# custom-protocol = serve the bundled app files from inside the exe (no dev server)
+tauri = { version = "2", features = ["custom-protocol"] }
+
+# Smallest practical binary
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
