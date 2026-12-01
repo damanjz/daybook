@@ -393,6 +393,19 @@
     return JSON.stringify({ app: 'daybook', version: 2, exportedAt: new Date().toISOString(),
       settings: S.settings, config: S.config, types: S.types, entries: S.entries, notes: S.notes, snapshots: snaps }, null, 2);
   };
+  D.isDesktop = () => !!(window.__TAURI_INTERNALS__ && window.__TAURI_INTERNALS__.invoke);
+  D.hasOwnData = () => S.entries.some(e => !e.sample) || S.notes.some(n => !n.sample) || S.snapshots.some(s => !s.sample);
+  D.downloadBackup = async () => D.download(`daybook-backup-${D.today()}.json`, await D.exportBackup(), 'application/json');
+  /* Desktop app: one automatic backup a day into Downloads/Daybook backups (newest 14 kept). */
+  D.autoBackup = async () => {
+    if (!D.isDesktop() || !D.hasOwnData() || S.settings.lastAutoBackup === D.today()) return;
+    try {
+      const day = D.today(), json = await D.exportBackup();
+      const dir = await window.__TAURI_INTERNALS__.invoke('auto_backup', new TextEncoder().encode(json), { headers: { 'x-day': day } });
+      S.settings.lastAutoBackup = day; S.settings.autoBackupDir = dir;
+      await D.db.put('kv', { key: 'settings', value: S.settings });   // quiet: no re-render
+    } catch (e) { console.warn('Automatic backup failed:', e); }
+  };
   D.importBackup = async text => {
     let data;
     try { data = JSON.parse(text); } catch { throw new Error('That file is not valid JSON.'); }

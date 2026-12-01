@@ -149,7 +149,7 @@
   function data(el) {
     el.innerHTML = `<div class="settings"><section class="card" aria-labelledby="h-data"><h2 id="h-data" class="eyebrow">Data</h2>
       <div class="data-actions">
-        <div><b>Backup</b><p class="muted small">Everything, including your setup and screenshots, as one JSON file.</p><button type="button" class="btn ghost" id="bk">Download backup</button></div>
+        <div><b>Backup</b><p class="muted small">Everything, including your setup and screenshots, as one JSON file.${D.isDesktop() ? ` Daybook also saves one by itself every day you use it, in ${D.esc(D.state.settings.autoBackupDir || 'Downloads\\Daybook backups')}, keeping the last 14.${D.state.settings.lastAutoBackup ? ` Last: ${D.esc(D.fmtLong(D.state.settings.lastAutoBackup))}.` : ''}` : ''}</p><button type="button" class="btn ghost" id="bk">Download backup</button></div>
         <div><b>Restore</b><p class="muted small">Replaces all current data with a backup file.</p><label class="btn ghost file">Choose backup…<input type="file" id="rs" accept=".json,application/json" class="sr"></label></div>
         <div><b>Work log CSV</b><p class="muted small">For Excel or Sheets, one column per field.</p><button type="button" class="btn ghost" id="csv">Export CSV</button></div>
         <div><b>Sample data</b><p class="muted small">${D.hasSample() ? 'Sample entries are loaded.' : 'No sample data.'}</p>
@@ -158,7 +158,7 @@
         <div id="unRow" hidden></div>
       </div></section></div>`;
     uninstallRow(D.$('#unRow', el));
-    D.$('#bk', el).onclick = async () => { D.download(`daybook-backup-${D.today()}.json`, await D.exportBackup(), 'application/json'); D.toast('Backup downloaded'); };
+    D.$('#bk', el).onclick = async () => { await D.downloadBackup(); if (!D.isDesktop()) D.toast('Backup downloaded'); };
     D.$('#rs', el).onchange = async e => {
       const f = e.target.files[0]; if (!f) return;
       if (!await D.confirm('Restore from this backup?', `All current data will be replaced by "${f.name}".`, { ok: 'Replace all' })) { e.target.value = ''; return; }
@@ -203,7 +203,7 @@
           <button type="button" class="btn danger" id="unGo">Uninstall</button>
         </div>
       </form>`);
-    D.$('#unBk', m).onclick = async () => D.download(`daybook-backup-${D.today()}.json`, await D.exportBackup(), 'application/json');
+    D.$('#unBk', m).onclick = () => D.downloadBackup();
     D.$('[data-a="no"]', m).onclick = () => D.closeModal();
     const box = D.$('#unData', m), go = D.$('#unGo', m);
     box.onchange = () => { go.textContent = box.checked ? 'Uninstall and delete data' : 'Uninstall'; };

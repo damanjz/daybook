@@ -2,6 +2,12 @@
 
 # Daybook
 
+**[Website](https://damanjz.github.io/daybook/)** · **[Try it in your browser](https://damanjz.github.io/daybook/app/)** · **[Download](../../releases/latest)**
+
+<a href="https://damanjz.github.io/daybook/"><img src="docs/screens/preview.gif" width="760" alt="Building a KPI with conditions and a target, then logging work and watching the dashboard update. Click for the full one-minute video."></a>
+
+*A short clip from the [one-minute video](https://damanjz.github.io/daybook/).*
+
 A private work dashboard you set up for your own job. It covers:
 - Logging your work in your own words: your work types, your fields, your statuses.
 - Tracking your own KPIs, with targets, for any date range, plus a day-by-day calendar.
@@ -52,6 +58,7 @@ The same app in its own window, offline, in two forms:
 - **Needs:** Windows 10 or 11, which already include the WebView2 runtime it uses.
 - **Your data:** it keeps its own data, separate from the browser version, in `%LOCALAPPDATA%\app.daybook.desktop`.
   - To move your data between the two versions: **Settings > Data > Download backup** in one, then in the other use **Settings > Data > Choose backup…** (or **Restore a backup** on its first setup screen).
+- **Automatic backups:** each day you use it, the app saves a backup by itself to `Downloads\Daybook backups` and keeps the last 14. Restore one with **Settings > Data > Choose backup…**.
 - **Files you save:** backups, CSV and Markdown exports go straight to your Downloads folder. A file never overwrites another with the same name.
 - **Work laptops:** a locked-down laptop may block running a new `.exe`. The browser version (`index.html`) still works there.
 
@@ -122,6 +129,7 @@ Each AI request asks you first and names exactly what is sent and where. Check y
 - `proxy/ai-proxy.mjs`: optional AI proxy.
 - `desktop/`: the Windows app (Rust, Tauri 2). `desktop\build.ps1` builds both the portable exe and the installer. It needs Rust (rustup.rs) and the Tauri CLI (`cargo install tauri-cli --version "^2" --locked`).
 - `brand/`: the logo (`logo-mark.svg`, `logo-mark-reverse.svg` for dark backgrounds) and the anti-slop audit results.
+- `site/`, `tools/site/build.mjs`: the website (damanjz.github.io/daybook), published by `.github/workflows/pages.yml` with the browser version of the app at `/app/`.
 - `promo/`: the promo videos (raea compositions). To rebuild them, run `node tools/promo/capture.mjs`, `prep.mjs` and `make-fonts.mjs` first: footage and the local Windows fonts are not in the repository.
 - `tests/`, `package.json`: automated checks, for anyone changing the code.
 

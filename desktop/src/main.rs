@@ -62,6 +62,45 @@ fn save_download(app: tauri::AppHandle, request: tauri::ipc::Request<'_>) -> Res
     Ok(path.display().to_string())
 }
 
+const BACKUPS_KEPT: usize = 14;
+
+/// Writes the day's automatic backup to Downloads/Daybook backups/daybook-backup-YYYY-MM-DD.json
+/// (replacing that day's file), then keeps only the newest 14 automatic backups. Returns the folder.
+#[tauri::command]
+fn auto_backup(app: tauri::AppHandle, request: tauri::ipc::Request<'_>) -> Result<String, String> {
+    let InvokeBody::Raw(data) = request.body() else {
+        return Err("Expected backup bytes".into());
+    };
+    let day = request.headers().get("x-day").and_then(|v| v.to_str().ok()).unwrap_or("");
+    let ok_day = day.len() == 10 && day.chars().enumerate().all(|(i, c)| if i == 4 || i == 7 { c == '-' } else { c.is_ascii_digit() });
+    if !ok_day {
+        return Err("Expected a date like 2026-12-01".into());
+    }
+    // Downloads, not Documents: Windows' ransomware protection (Controlled Folder Access) blocks unknown apps from Documents
+    let dir = app.path().download_dir().map_err(|e| e.to_string())?.join("Daybook backups");
+    std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    let file = dir.join(format!("daybook-backup-{day}.json"));
+    let tmp = dir.join(format!(".daybook-backup-{day}.tmp"));
+    std::fs::write(&tmp, data).map_err(|e| e.to_string())?;
+    std::fs::rename(&tmp, &file).map_err(|e| e.to_string())?;
+    // names sort by date; only files this app writes are ever removed
+    let mut ours: Vec<PathBuf> = std::fs::read_dir(&dir)
+        .map_err(|e| e.to_string())?
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| {
+            p.file_name().and_then(|n| n.to_str()).map_or(false, |n| {
+                n.len() == "daybook-backup-2026-12-01.json".len() && n.starts_with("daybook-backup-") && n.ends_with(".json")
+            })
+        })
+        .collect();
+    ours.sort();
+    let extra = ours.len().saturating_sub(BACKUPS_KEPT);
+    for old in &ours[..extra] {
+        let _ = std::fs::remove_file(old);
+    }
+    Ok(dir.display().to_string())
+}
+
 /// The installed app's own location, if it can remove itself: the install folder that holds
 /// the Windows uninstaller, or the macOS .app bundle (not when run from the mounted disk image).
 fn installed_at() -> Option<PathBuf> {
@@ -176,7 +215,7 @@ fn base64(bytes: &[u8]) -> String {
 
 fn main() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![save_download, uninstall_info, uninstall])
+        .invoke_handler(tauri::generate_handler![save_download, uninstall_info, uninstall, auto_backup])
         .setup(|app| {
             tauri::WebviewWindowBuilder::new(app, "main", tauri::WebviewUrl::App("index.html".into()))
                 .title("Daybook")

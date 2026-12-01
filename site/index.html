@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daybook: a private work dashboard for any job</title>
+<meta name="description" content="Log your work in your own words, track your own KPIs and see every day on a calendar. Free, open source, and everything stays on your computer.">
+<link rel="icon" href="media/logo.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="media/logo.png" alt="" width="28" height="28"><span>Daybook</span></a>
+  <nav aria-label="Site">
+    <a href="#features">Features</a>
+    <a href="app/">Try it in your browser</a>
+    <a href="https://github.com/damanjz/daybook">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="h1">
+    <div class="hero-text">
+      <h1 id="h1">A private work dashboard for any job.</h1>
+      <p class="lede">Log work in your own words, track the numbers your job is judged on, and keep it all on your computer.</p>
+      <div class="ctas">
+        <a class="btn primary" href="https://github.com/damanjz/daybook/releases/download/v{{VERSION}}/Daybook-{{VERSION}}-setup.exe">Download for Windows</a>
+        <a class="btn" href="https://github.com/damanjz/daybook/releases/download/v{{VERSION}}/Daybook-{{VERSION}}-mac.dmg">Download for Mac</a>
+      </div>
+      <p class="try">Or <a href="app/">try it in your browser</a>, nothing to install. Free and open source.</p>
+    </div>
+    <figure class="film">
+      <video controls playsinline preload="metadata" poster="media/poster.jpg" aria-label="One-minute overview of Daybook, with music and captions">
+        <source src="media/daybook-promo.mp4" type="video/mp4">
+      </video>
+      <figcaption>One minute: set it up, make it yours, log work, watch it count.</figcaption>
+    </figure>
+  </section>
+
+  <section id="features" class="features" aria-labelledby="h-features">
+    <h2 id="h-features" class="sr">Features</h2>
+    <article class="feature">
+      <img src="screens/overview.png" alt="The overview: KPI cards with targets, a daily chart, breakdowns and recent entries" width="1600" height="1000" loading="lazy">
+      <div><h3>Your own KPIs</h3><p>Count entries or add up any number you record, with conditions and weekly targets that scale to any date range.</p></div>
+    </article>
+    <article class="feature">
+      <img src="screens/setup.png" alt="Setup, step 1: seven starting templates" width="1600" height="1000" loading="lazy">
+      <div><h3>Set up for your job</h3><p>Five steps from a starting template: Designer, Developer, Support, Sales, Finance, General or Blank. Rename anything later.</p></div>
+    </article>
+    <article class="feature">
+      <img src="screens/calendar.png" alt="The calendar with a day open" width="1600" height="1000" loading="lazy">
+      <div><h3>Every day on a calendar</h3><p>See what you did on any date, fix it, or add to it. Arrow keys and Enter work too.</p></div>
+    </article>
+    <article class="feature">
+      <img src="screens/meeting-notes.png" alt="Rough meeting notes sorted into decisions, actions and questions" width="1600" height="1114" loading="lazy">
+      <div><h3>Meeting notes, sorted</h3><p>Paste rough notes. Daybook sorts them into decisions, actions and questions, offline, and flags what needs an owner.</p></div>
+    </article>
+  </section>
+
+  <section class="private" aria-labelledby="h-private">
+    <h2 id="h-private">Private by design</h2>
+    <dl class="facts">
+      <div><dt>No account</dt><dd>No sign-up and no server. Your entries never leave your computer.</dd></div>
+      <div><dt>Offline</dt><dd>Works without internet, including reading productivity screenshots.</dd></div>
+      <div><dt>8.6 MB</dt><dd>A small Windows and Mac app, or one HTML file in your browser.</dd></div>
+      <div><dt>25,000 entries</dt><dd>Tested at that size; the slowest screen drew in 42 ms.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Daybook {{VERSION}}. Windows 10 or 11, macOS 10.15 or later, or Chrome and Edge. MIT licence.</span>
+  <a href="https://github.com/damanjz/daybook">Source on GitHub</a>
+  <a href="https://github.com/damanjz/daybook/releases/latest">All downloads</a>
+</footer>
+</body>
+</html>

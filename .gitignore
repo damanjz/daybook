@@ -13,3 +13,5 @@ brand/audit/latest.json
 
 # design mockups (local only)
 mockups/
+_site/
+.claude/

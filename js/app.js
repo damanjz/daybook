@@ -50,6 +50,9 @@
     D.$('#addEntryBtn').addEventListener('click', add);
     D.$('#addEntryFab').addEventListener('click', add);
     D.$('#removeSampleBtn').addEventListener('click', D.confirmRemoveSample);
+    // ask the browser not to clear Daybook's storage when the disk runs low (granted silently in Chrome and Edge for a bookmarked or often-used page)
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().then(ok => { D.state.persisted = ok; }).catch(() => {});
+    D.autoBackup(); setInterval(D.autoBackup, 36e5);   // desktop app: once a day, checked hourly
     document.addEventListener('keydown', e => {
       if (e.key.toLowerCase() !== 'n' || e.ctrlKey || e.metaKey || e.altKey) return;
       const t = e.target; if (t.closest('input,textarea,select,[contenteditable]') || D.$('#modal').open || D.wizardActive()) return;

@@ -1,0 +1,61 @@
+/* Daybook site: the app's own paper, ink and serif. No external fonts or assets. */
+:root {
+  --bg: #f1efea; --panel: #fbfaf7; --line: #dfdbd2; --ink: #1b1a17; --ink-2: #3a3833; --mut: #66625a; --accent: #2338d9;
+  --serif: Cambria, Charter, "Bitstream Charter", "Sitka Text", Georgia, serif;
+  --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --r: 14px; --col: min(1180px, 100% - 48px);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.top { width: var(--col); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 400 22px/1 var(--serif); }
+.top nav { display: flex; gap: 26px; font-size: 14.5px; }
+.top nav a { text-decoration: none; color: var(--ink-2); }
+.top nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+.hero { width: var(--col); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: 56px; align-items: center; padding: 36px 0 72px; }
+h1 { font: 400 clamp(36px, 3.7vw, 52px)/1.08 var(--serif); text-wrap: balance; letter-spacing: -0.01em; margin: 0 0 20px; }
+.lede { font-size: 18.5px; color: var(--ink-2); margin: 0 0 28px; max-width: 30em; }
+.ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; background: var(--panel); }
+.btn:hover { background: #fff; }
+.btn.primary { background: var(--ink); color: #fff; }
+.btn.primary:hover { background: #000; }
+.try { margin: 16px 0 0; font-size: 15px; color: var(--ink-2); }
+.try a { font-weight: 600; color: var(--ink); text-underline-offset: 4px; }
+
+.film { margin: 0; }
+.film video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r); border: 1px solid var(--line); background: var(--panel); }
+.film figcaption { font-size: 13px; color: var(--mut); margin-top: 10px; }
+
+.features { width: var(--col); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 56px 40px; padding: 72px 0; border-top: 1px solid var(--line); }
+.feature img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: var(--r); border: 1px solid var(--line); background: var(--panel); }
+.feature h3 { font: 400 26px/1.2 var(--serif); margin: 20px 0 6px; }
+.feature p { margin: 0; color: var(--ink-2); max-width: 34em; text-wrap: pretty; }
+
+.private { width: var(--col); margin: 0 auto; padding: 72px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; align-items: start; }
+.private h2 { font: 400 clamp(30px, 3.2vw, 40px)/1.1 var(--serif); margin: 0; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 40px; margin: 0; }
+.facts dt { font: 400 30px/1.1 var(--serif); margin-bottom: 6px; }
+.facts dd { margin: 0; color: var(--ink-2); text-wrap: pretty; }
+
+.foot { width: var(--col); margin: 0 auto; display: flex; flex-wrap: wrap; gap: 26px; padding: 28px 0 40px; border-top: 1px solid var(--line); font-size: 14px; color: var(--mut); }
+.foot span { margin-right: auto; }
+
+@media (max-width: 900px) {
+  .hero, .private { grid-template-columns: 1fr; gap: 32px; }
+  .hero { padding-top: 12px; }
+  .features { grid-template-columns: 1fr; gap: 48px; }
+}
+@media (max-width: 560px) {
+  .top nav { gap: 16px; font-size: 14px; }
+  .top nav a[href="#features"] { display: none; }
+  .ctas .btn { flex: 1 1 100%; justify-content: center; }
+  .facts { grid-template-columns: 1fr; }
+}
