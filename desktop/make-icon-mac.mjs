@@ -33,5 +33,5 @@ const body = Buffer.concat(parts), head = Buffer.alloc(8);
 head.write('icns', 0, 'ascii'); head.writeUInt32BE(body.length + 8, 4);
 const out = path.join(ROOT, 'desktop', 'icons');
 fs.writeFileSync(path.join(out, 'icon.icns'), Buffer.concat([head, body]));
-fs.writeFileSync(path.join(out, 'icon-mac-1024.png'), Buffer.from(pngs[1024], 'base64'));
+fs.writeFileSync(path.join(out, 'icon.png'), Buffer.from(pngs[1024], 'base64'));
 console.log('icon.icns written,', body.length + 8, 'bytes:', entries.map(e => e.join(' ')).join(', '));

@@ -26,7 +26,8 @@
     "homepage": "https://github.com/damanjz/daybook",
     "icon": [
       "icons/icon.ico",
-      "icons/icon.icns"
+      "icons/icon.icns",
+      "icons/icon.png"
     ],
     "windows": {
       "webviewInstallMode": {
